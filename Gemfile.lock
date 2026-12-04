@@ -1,25 +1,32 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    ansi (1.5.0)
+    ansi (1.6.1)
+      logger
     builder (3.3.0)
-    cli-ui (2.2.3)
-    ffi (1.17.2-arm64-darwin)
-    ffi (1.17.2-x86_64-darwin)
-    mini_portile2 (2.8.9)
-    minitest (5.25.2)
-    minitest-reporters (1.7.1)
+    cli-ui (2.7.0)
+    drb (2.2.3)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86_64-darwin)
+    logger (1.7.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
+    minitest-reporters (1.8.0)
       ansi
       builder
-      minitest (>= 5.0)
+      minitest (>= 5.0, < 7)
       ruby-progressbar
-    nokogiri (1.16.7)
-      mini_portile2 (~> 2.8.2)
+    nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
-    openssl (3.3.2)
+    nokogiri (1.19.7-x86_64-darwin)
+      racc (~> 1.4)
+    openssl (3.3.3)
+    prism (2.1.0-arm64-darwin)
+    prism (2.1.0-x86_64-darwin)
     racc (1.8.1)
     ruby-progressbar (1.13.0)
-    z3 (0.0.20251017)
+    z3 (0.0.20260727)
       ffi (~> 1.17)
 
 PLATFORMS
@@ -28,6 +35,7 @@ PLATFORMS
   arm64-darwin-23
   arm64-darwin-24
   arm64-darwin-25
+  arm64-darwin-27
   x86_64-darwin-20
 
 DEPENDENCIES
@@ -38,4 +46,4 @@ DEPENDENCIES
   z3
 
 BUNDLED WITH
-   2.3.26
+   4.0.20
