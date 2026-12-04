@@ -5,26 +5,27 @@ require 'byebug'
 
 class Day03 < Day
   def initialize
-    @tree = input_grid(sep:'') { |char| char == '#' }
+    @trees = each_input_grid_pos.each_with_object({}) do |(r, c, char), trees|
+      next unless char == '#'
+      trees[[r, c]] = true
+    end
+  end
+
+  def count_squares
+    @trees.keys.combination(2).count do |(r, c), (r2, c2)|
+      next false unless yield(r,c,r2,c2)
+      dc = c2 - c
+      dr = r2 - r
+      @trees[[r+dc, c-dr]] && @trees[[r+dc+dr, c-dr+dc]]
+    end
   end
 
   def part_1
-    count = 0
-    @tree.each_with_index do |row, r|
-      row.each_with_index do |tree, c|
-        next unless tree
-        row[c+1..].each_with_index do |t2, size|
-          next unless t2
-          next unless @tree[r+size+1] && @tree[r+size+1][c]
-          next unless @tree[r+size+1] && @tree[r+size+1][c+size+1]
-          count += 1
-        end
-      end
-    end
-    count
+    count_squares { |r, c, r2, c2| r2 == r && c2 > c }
   end
 
   def part_2
+    count_squares { |r, c, r2, c2| (r2 > r && c2 > c) || (r2 == r && c2 > c) }
   end
 end
 
