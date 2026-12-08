@@ -8,9 +8,9 @@ class Day04 < Day
   end
 
   def min_length(code)
+    known = code.each_char.with_index.reject { |char, _| char == '?' }
     (1..).find do |length|
-      code.each_char.each_with_index.each_with_object(Array.new(length)).all? do |(char, i), required|
-        next true if char == '?'
+      known.each_with_object(Array.new(length)).all? do |(char, i), required|
         (required[i % length] ||= char) == char
       end
     end
