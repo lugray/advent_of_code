@@ -1,7 +1,6 @@
 #!/usr/bin/env ruby
 
 require_relative 'day'
-require 'byebug'
 
 class Day03 < Day
   def initialize
