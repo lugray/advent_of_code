@@ -24,7 +24,7 @@ class Day03 < Day
   end
 
   def part_2
-    count_squares { |r, c, r2, c2| (r2 > r && c2 > c) || (r2 == r && c2 > c) }
+    count_squares { |r, c, r2, c2| r2 >= r && c2 > c }
   end
 end
 
